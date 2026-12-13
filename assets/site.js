@@ -95,3 +95,5 @@ document.documentElement.classList.remove('no-js');
   document.addEventListener('visibilitychange',update);reducedMotion.addEventListener('change',update);
   new ResizeObserver(resize).observe(hero);control.hidden=false;resize();update();
 })();
+
+;(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.language,a.mobile-language,a[hreflang]');if(!a)return;var h=a.getAttribute('href')||'';var m=/(^|\/)(en|zh-TW)\//.exec(a.href);if(m)localStorage.setItem('biglup-lang',m[2])})}catch(e){}})();
