@@ -48,7 +48,7 @@ Review these values in `site-config.js`:
 
 The six structured term fields are an owner checklist, not an automatic offer. Until confirmed, the published `internship.terms` explicitly says compensation, duration, weekly hours and intake are undecided and will be agreed individually in line with Taiwan labor law. When confirming terms, update the bilingual `terms` text and structured fields together, and set `confirmed` to `true` after review, then refresh the HTML. Use currency codes and month names; do not publish unconfirmed amounts or dates.
 
-No home address, client names, testimonials or unsupported audit claims are included. Research and proofs of concept are labeled accordingly, and cardano-c 2.0 is described as a release candidate.
+The authorized clients are Input Output (IOG) and Exodus, using only the descriptions supplied in Revision 2. Shared client details and technology lists for Home and Services are maintained in `site-config.js`. No home address, testimonials or unsupported audit claims are included. Research and proofs of concept are labeled accordingly, and cardano-c 2.0 is described as a release candidate.
 
 ## Design and behavior
 

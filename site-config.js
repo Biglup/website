@@ -66,5 +66,81 @@ window.SITE_CONFIG = {
   "ecosystems": {
     "en": "Cardano, Bitcoin, Midnight, Solana and EVM chains",
     "zh-TW": "Cardano、Bitcoin、Midnight、Solana 與 EVM 鏈"
+  },
+  "clients": {
+    "iog": {
+      "name": "Input Output (IOG)",
+      "period": {
+        "en": "2022 to present",
+        "zh-TW": "2022 年至今"
+      },
+      "description": {
+        "en": "Engineering on the Lace wallet and the Cardano JavaScript SDK, across Cardano, Bitcoin and Midnight.",
+        "zh-TW": "參與 Lace 錢包與 Cardano JavaScript SDK 的工程開發，涵蓋 Cardano、Bitcoin 與 Midnight。"
+      }
+    },
+    "exodus": {
+      "name": "Exodus",
+      "period": {
+        "en": "2025 to 2026",
+        "zh-TW": "2025 年至 2026 年"
+      },
+      "description": {
+        "en": "Blockchain engineering for the Exodus multi-chain wallet.",
+        "zh-TW": "為 Exodus 多鏈錢包提供區塊鏈工程服務。"
+      }
+    }
+  },
+  "technologies": {
+    "blockchains": {
+      "label": {
+        "en": "Blockchains",
+        "zh-TW": "區塊鏈"
+      },
+      "items": {
+        "en": "Cardano · Bitcoin · Midnight · Solana · Ethereum and EVM chains",
+        "zh-TW": "Cardano · Bitcoin · Midnight · Solana · Ethereum 與 EVM 鏈"
+      }
+    },
+    "contracts": {
+      "label": {
+        "en": "Smart contracts",
+        "zh-TW": "智慧合約"
+      },
+      "items": {
+        "en": "Plutus · Aiken · Solana programs (Rust, Anchor) · EVM contracts",
+        "zh-TW": "Plutus · Aiken · Solana 程式（Rust、Anchor）· EVM 合約"
+      }
+    },
+    "languages": {
+      "label": {
+        "en": "Languages",
+        "zh-TW": "程式語言"
+      },
+      "items": {
+        "en": "C · C++ · Rust · TypeScript · Haskell · Python · Lean",
+        "zh-TW": "C · C++ · Rust · TypeScript · Haskell · Python · Lean"
+      }
+    },
+    "cryptography": {
+      "label": {
+        "en": "Cryptography",
+        "zh-TW": "密碼學"
+      },
+      "items": {
+        "en": "Ed25519 · ECDSA (secp256k1) · hierarchical deterministic keys (BIP32, BIP39) · multi-signature · passkeys (WebAuthn) · CBOR",
+        "zh-TW": "Ed25519 · ECDSA (secp256k1) · 階層式確定性金鑰（BIP32、BIP39）· 多重簽章 · 通行金鑰（WebAuthn）· CBOR"
+      }
+    },
+    "devices": {
+      "label": {
+        "en": "Devices",
+        "zh-TW": "裝置"
+      },
+      "items": {
+        "en": "air-gapped QR signing on low-cost offline hardware",
+        "zh-TW": "在低成本離線硬體上透過 QR 碼進行隔離式簽署"
+      }
+    }
   }
 };
