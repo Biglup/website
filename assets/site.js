@@ -11,6 +11,10 @@ document.documentElement.classList.remove('no-js');
   });
   document.querySelectorAll('[data-email]').forEach(el => { el.href = 'mailto:' + config.email + (el.dataset.email ? '?subject=' + encodeURIComponent(el.dataset.email) : ''); });
   document.querySelectorAll('[data-config-href]').forEach(el => { el.href = valueAt(el.dataset.configHref); });
+  document.querySelectorAll('[data-technologies]').forEach(el => {
+    const items = config.technologies[el.dataset.technologies].items[language].split('·');
+    el.replaceChildren(...items.map(item => { const chip = document.createElement('li'); chip.textContent = item.trim(); return chip; }));
+  });
   const toggle = document.querySelector('.menu-toggle'), nav = document.querySelector('.nav');
   if (toggle && nav) {
     const close = () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); };
@@ -97,3 +101,29 @@ document.documentElement.classList.remove('no-js');
 })();
 
 ;(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.language,a.mobile-language,a[hreflang]');if(!a)return;var h=a.getAttribute('href')||'';var m=/(^|\/)(en|zh-TW)\//.exec(a.href);if(m)localStorage.setItem('biglup-lang',m[2])})}catch(e){}})();
+
+// Local code examples: first panel is usable without JavaScript.
+(() => {
+  document.querySelectorAll('[data-code-window]').forEach(window => {
+    const list = window.querySelector('.code-tabs');
+    const tabs = Array.from(list.querySelectorAll('button'));
+    const panels = Array.from(window.querySelectorAll('.code-sample'));
+    function select(index, focus = false) {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+      if (focus) tabs[index].focus();
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index));
+      tab.addEventListener('keydown', event => {
+        const target = {ArrowRight:(index + 1) % tabs.length, ArrowLeft:(index + tabs.length - 1) % tabs.length, Home:0, End:tabs.length - 1}[event.key];
+        if (target !== undefined) { event.preventDefault(); select(target, true); }
+      });
+    });
+    select(0);
+    list.hidden = false;
+  });
+})();

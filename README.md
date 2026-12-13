@@ -20,7 +20,10 @@ Then open `http://127.0.0.1:8000/`. This is an optional local preview; opening t
 - `en/`, `zh-TW/`: Home, Open source, Services, Internship, About, Contact and 404 in each language.
 - `site-config.js`: the authoritative editable company details, release status and internship terms.
 - `assets/styles.css`: responsive visual design and typography.
-- `assets/site.js`: config hydration, keyboard-accessible menu, scroll reveals and canvas artwork.
+- `assets/site.js`: config hydration, keyboard-accessible menu and code tabs, scroll reveals and canvas artwork.
+- `assets/code/`: verbatim BIP39 excerpts and license/attribution files.
+- `assets/signer/`: optimized copies of the owner’s Cardano SeedSigner screen captures and license.
+- `assets/artifacts.json`: authoring provenance, source line ranges, localized captions/alt text and checksums. The renderer reads copied assets here; it does not require the original repositories.
 - `assets/network-still.webp`: local static artwork for reduced motion and no JavaScript.
 - `assets/biglup-logo.png`, `favicon.*`: derived from the supplied company logo.
 - `scripts/`: optional local authoring and verification utilities. None run on the public site.
@@ -52,7 +55,7 @@ The authorized clients are Input Output (IOG) and Exodus, using only the descrip
 
 ## Design and behavior
 
-The original logo uses green-tinted white (`#FCFFFB`) and charcoal. The design extends that subtle tint into a single pale celadon family on black. Original procedural filament geometry, sparse network edges and vertical sampling lines accompany the large translucent headline. No reference artwork was reused.
+The original logo uses green-tinted white (`#FCFFFB`) and charcoal. The design extends that subtle tint into a single pale celadon family on black. Original procedural filament geometry, sparse network edges and vertical sampling lines accompany the large translucent headline. No reference artwork was reused. Below the hero, full-width bands, library/code columns, signer galleries and compact lists vary the layout. Inner headers reuse a dimmed local still. Technology groups render their configured items as chips. The About page includes city-level location and remote collaboration details.
 
 The canvas caches its dense filament geometry, caps device pixel ratio at 1.5 and animates lightweight layers with `requestAnimationFrame`. It pauses when off-screen, when the tab is hidden, or when its visible pause button is pressed. Reduced-motion preference selects the static still; no-JavaScript visitors also get the still and a fully expanded mobile navigation. Dark is the intentional theme for both OS preferences. Chinese uses native system fallbacks, including `Noto Sans CJK TC` when available.
 
@@ -66,12 +69,12 @@ python3 scripts/check-site.py
 node --check assets/site.js
 node --check site-config.js
 node scripts/check-behavior.cjs
-python3 scripts/screenshots.py
+node scripts/check-code-tabs.cjs
 ```
 
-The link checker verifies local paths, anchor targets, language-switch round trips, config keys, language metadata, forbidden copy and local-only loading references. It never visits external links. The behavioral harness covers menu actions, config hydration, pause/resume, visibility and reduced motion; it is not a substitute for a real browser.
+Both Python validators also check artifact provenance and checksums, verbatim highlighted excerpts, accessible tab relationships, no-JavaScript defaults, localized screenshots and section numbering. The code-tab harness checks click/keyboard switching and root language routing. The link checker verifies local paths, anchor targets, language-switch round trips, config keys, language metadata, forbidden copy and local-only loading references. It never visits external links. The behavioral harness covers menu actions, config hydration, pause/resume, visibility and reduced motion; it is not a substitute for a real browser.
 
-The screenshot script uses installed `google-chrome --headless --disable-gpu --screenshot` at 1440×900 and 390×844 for every page. Outputs and diagnostics go to `_screenshots/`. Use `--home-only --label iteration-1` and `--home-only --label iteration-2` for successive homepage reviews.
+Only a reviewer in a working browser environment should run `python3 scripts/screenshots.py`; do not attempt it in this sandbox. The screenshot script uses installed `google-chrome --headless --disable-gpu --screenshot` at 1440×900 and 390×844 for every page. Outputs and diagnostics go to `_screenshots/`. Use `--home-only --label iteration-1` and `--home-only --label iteration-2` for successive homepage reviews.
 
 **Environment limitation:** Chrome currently aborts before loading a page because the execution sandbox denies a required socket operation. No browser screenshots or 60 fps measurement could be produced here. See `HANDOFF.md` and `_screenshots/browser-final.json`. Actual browser review at 360, 390, 768, 1024 and 1440 px, keyboard navigation, no-JavaScript and reduced-motion checks remain required before launch. The artwork preview PNGs and `home-composition-study.png` are design renders, not webpage screenshots or validation of the browser’s layout.
 
@@ -85,7 +88,7 @@ For convenience, this optional packaging command copies the already-finished sta
 python3 scripts/package.py
 ```
 
-An allowlisted `biglup-static.zip` is also included; recreate it with `python3 scripts/package-site.py`. Neither packaging utility compiles or deploys anything. You can also copy the following by hand: `index.html`, `404.html`, `en/`, `zh-TW/`, `assets/`, `site-config.js`, `favicon.ico`, `favicon.png`, `sitemap.xml`, `robots.txt`, `.nojekyll`.
+An allowlisted `biglup-static.zip` is also included; recreate it with `python3 scripts/package-site.py`. Neither packaging utility compiles or deploys anything. The packages include the code excerpts, signer images and their licenses; authoring-only `assets/artifacts.json` is excluded. You can also copy the following by hand (excluding `assets/artifacts.json`): `index.html`, `404.html`, `en/`, `zh-TW/`, `assets/`, `site-config.js`, `favicon.ico`, `favicon.png`, `sitemap.xml`, `robots.txt`, `.nojekyll`.
 
 ### GitHub Pages
 
@@ -96,3 +99,11 @@ Put the contents of `_publish/` in the root of a dedicated Pages repository (or 
 Create a static Pages deployment and upload the contents of `_publish/` using the host's static-file upload flow. No framework preset or build command is needed. The output directory is the folder containing `index.html`; include the root `404.html` for static missing-route handling. Configure the custom domain separately and verify its missing-route behavior. Do not add an SPA catch-all redirect.
 
 Deployment instructions describe the static-file requirements; provider dashboard labels and external link availability were not checked because the brief prohibits outside-service calls.
+
+## Revision 3 artifacts
+
+The generator reads `assets/artifacts.json` and the copied excerpts in `assets/code/`. It emits the syntax highlighting directly into HTML. The lossless signer screens are in `assets/signer/`; the relationship diagram is inline SVG authored in `scripts/render-pages.py`. See `HANDOFF.md` for exact source paths and line ranges. No owner repository is required to regenerate or serve the site.
+
+After editing components, run both existing Python validators and `node --check assets/site.js`. Both validators include `scripts/check-revision3.py`; use `node scripts/check-code-tabs.cjs` for tab keyboard behavior and language detection. Run `python3 scripts/package.py` and `python3 scripts/package-site.py` to refresh the local upload folder and ZIP. These package the new images, code excerpts and license notices without deploying anything.
+
+BRIEF-3.md delegates browser screenshots and visual review to the reviewer; none were attempted for this revision.

@@ -1,0 +1,8 @@
+BIP39 example excerpts from Biglup Labs.
+C: Copyright 2024 Biglup Labs.
+Python and TypeScript: Copyright 2025 Biglup Labs.
+Licensed under the Apache License, Version 2.0; see LICENSE-Apache-2.0.txt.
+The examples are excerpts, not standalone programs. Sources:
+https://github.com/Biglup/cardano-c (examples/src/bip39_example.c, lines 95–110)
+https://github.com/Biglup/cometa.py (examples/bip39_example.py, lines 63–76)
+https://github.com/Biglup/cometa.js (examples/src/bip39-example.ts, lines 43–55)

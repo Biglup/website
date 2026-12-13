@@ -1,0 +1,111 @@
+{
+  "code": [
+    {
+      "language": "C",
+      "source": "/home/angel/sources/c/cardano-c/examples/src/bip39_example.c",
+      "start": 95,
+      "end": 110,
+      "file": "assets/code/bip39_example.c",
+      "filename": "bip39_example.c",
+      "repo": "https://github.com/Biglup/cardano-c",
+      "sha256": "66836a453652eaaaf7d8fd0631a71d55deae41886742afe8bedf24309408989b"
+    },
+    {
+      "language": "Python",
+      "source": "/home/angel/sources/python/cometa.py/examples/bip39_example.py",
+      "start": 63,
+      "end": 76,
+      "file": "assets/code/bip39_example.py",
+      "filename": "bip39_example.py",
+      "repo": "https://github.com/Biglup/cometa.py",
+      "sha256": "194cd7dbf0afbf36ba1467ec43a72691131a286c46a5c472f8d72a7ee7e3e2da"
+    },
+    {
+      "language": "TypeScript",
+      "source": "/home/angel/sources/angel/js/cometa.js/examples/src/bip39-example.ts",
+      "start": 43,
+      "end": 55,
+      "file": "assets/code/bip39-example.ts",
+      "filename": "bip39-example.ts",
+      "repo": "https://github.com/Biglup/cometa.js",
+      "sha256": "ddfc276c4e2e4f52aafb2d477cb3eae4b95126ddb269d35c17332071814b5a79"
+    }
+  ],
+  "screens": [
+    {
+      "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/main_menu_views/MainMenuView.png",
+      "file": "assets/signer/menu.webp",
+      "width": 240,
+      "height": 240,
+      "caption": {
+        "en": "Scan, seeds, tools and settings",
+        "zh-TW": "掃描、種子、工具與設定"
+      },
+      "alt": {
+        "en": "Cardano SeedSigner: scan, seeds, tools and settings.",
+        "zh-TW": "Cardano SeedSigner：掃描、種子、工具與設定畫面。"
+      },
+      "sha256": "e67cdb1b9cbdecb3bd430c564851135a6df06df69f7e7f58148728bc20afbfb3"
+    },
+    {
+      "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/cardano_tx_views/CardanoTxOverviewView.png",
+      "file": "assets/signer/overview.webp",
+      "width": 240,
+      "height": 240,
+      "caption": {
+        "en": "Transaction overview",
+        "zh-TW": "交易總覽"
+      },
+      "alt": {
+        "en": "Cardano SeedSigner: transaction overview.",
+        "zh-TW": "Cardano SeedSigner：交易總覽畫面。"
+      },
+      "sha256": "959a071fcefb2c67041f6fecf0cd776f5c10d2b09aefa4379aca41beeae6ed5c"
+    },
+    {
+      "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/cardano_tx_views/SeqReview_fee.png",
+      "file": "assets/signer/fee.webp",
+      "width": 240,
+      "height": 240,
+      "caption": {
+        "en": "Transaction fee",
+        "zh-TW": "交易手續費"
+      },
+      "alt": {
+        "en": "Cardano SeedSigner: transaction fee.",
+        "zh-TW": "Cardano SeedSigner：交易手續費畫面。"
+      },
+      "sha256": "73491d632750c8f29d0e510abfedc402a02af902c89ae07115413e40bedb6a48"
+    },
+    {
+      "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/cardano_tx_views/SigningKeys_ordinary_payment.png",
+      "file": "assets/signer/key.webp",
+      "width": 240,
+      "height": 240,
+      "caption": {
+        "en": "Signing key and derivation path",
+        "zh-TW": "簽署金鑰與衍生路徑"
+      },
+      "alt": {
+        "en": "Cardano SeedSigner: signing key and derivation path.",
+        "zh-TW": "Cardano SeedSigner：簽署金鑰與衍生路徑畫面。"
+      },
+      "sha256": "e3e7ae9d04a3e2351a0fb522d3d0f7cd155af196518cea38f0aff6146e050032"
+    },
+    {
+      "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/cardano_tx_views/CardanoTxSignView.png",
+      "file": "assets/signer/confirm.webp",
+      "width": 240,
+      "height": 240,
+      "caption": {
+        "en": "Signing confirmation",
+        "zh-TW": "簽署確認"
+      },
+      "alt": {
+        "en": "Cardano SeedSigner: signing confirmation.",
+        "zh-TW": "Cardano SeedSigner：簽署確認畫面。"
+      },
+      "sha256": "855eeac3c653973ecd283c52def77af14eeba7cc8760d075412024270bcdba99"
+    }
+  ]
+}
