@@ -1,0 +1,98 @@
+# Biglup Labs website
+
+A complete, dependency-free static website in US English and Taiwan Traditional Chinese. The checked-in HTML, CSS, JavaScript and artwork are the finished site: no framework, package manager, CDN, build step, analytics or external font requests.
+
+## Preview
+
+Open `index.html` directly in a browser and choose English or 繁體中文. The root is an explicit language picker, with English first. All asset and page links are relative, so the same files work under a static host's subdirectory. Every localized page has a matching language switch, including localized 404 pages.
+
+For an HTTP preview, run from this folder:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Then open `http://127.0.0.1:8000/`. This is an optional local preview; opening the files works without a server. The plain Python server does not automatically serve our 404 document for missing routes.
+
+## Files and editing
+
+- `index.html`: language choice; `404.html`: bilingual missing-page fallback.
+- `en/`, `zh-TW/`: Home, Open source, Services, Internship, About, Contact and 404 in each language.
+- `site-config.js`: the authoritative editable company details, release status and internship terms.
+- `assets/styles.css`: responsive visual design and typography.
+- `assets/site.js`: config hydration, keyboard-accessible menu, scroll reveals and canvas artwork.
+- `assets/network-still.webp`: local static artwork for reduced motion and no JavaScript.
+- `assets/biglup-logo.png`, `favicon.*`: derived from the supplied company logo.
+- `scripts/`: optional local authoring and verification utilities. None run on the public site.
+
+Changing facts live in `site-config.js`. The browser applies config values to marked elements; the HTML also contains the same values so the site works without JavaScript and search engines see complete content. After a config edit, refresh those committed HTML snapshots with:
+
+```sh
+python3 scripts/render-pages.py
+python3 scripts/verify.py
+```
+
+This is a maintenance convenience, not a required build for serving or deploying the delivered files. Edit shared copy and page structures in `scripts/render-pages.py`, then run it; direct HTML edits are possible but will be replaced by the utility. The renderer and link checker use only Python's standard library. The site itself uses no Python.
+
+## Owner confirmations before launch
+
+**Confirm the mailbox still works before launch:** `team@biglup.io`. No test email has been sent.
+
+Review these values in `site-config.js`:
+
+- Company/legal name, Taipei location, founder, registration number `90027698`, and registration date (October 27, 2022).
+- Organization and founder GitHub URLs; current `cardanoCRelease` and `releaseNote`; ecosystem list.
+- `publicUrl`: `https://biglup.io/`, including a trailing slash and any hosting subdirectory. It supplies sitemap URLs and the base for home links in the host’s 404 fallback.
+- Internship `paid` (yes/no), `amount`, `currency` (`TWD`), `duration`, `hoursPerWeek`, and `nextIntake`. The undecided fields are explicitly `null`.
+- Internship status (first intake opening), capacity (one or two), eligibility, format, working language, and both language versions of `terms`.
+
+The six structured term fields are an owner checklist, not an automatic offer. Until confirmed, the published `internship.terms` explicitly says compensation, duration, weekly hours and intake are undecided and will be agreed individually in line with Taiwan labor law. When confirming terms, update the bilingual `terms` text and structured fields together, and set `confirmed` to `true` after review, then refresh the HTML. Use currency codes and month names; do not publish unconfirmed amounts or dates.
+
+No home address, client names, testimonials or unsupported audit claims are included. Research and proofs of concept are labeled accordingly, and cardano-c 2.0 is described as a release candidate.
+
+## Design and behavior
+
+The original logo uses green-tinted white (`#FCFFFB`) and charcoal. The design extends that subtle tint into a single pale celadon family on black. Original procedural filament geometry, sparse network edges and vertical sampling lines accompany the large translucent headline. No reference artwork was reused.
+
+The canvas caches its dense filament geometry, caps device pixel ratio at 1.5 and animates lightweight layers with `requestAnimationFrame`. It pauses when off-screen, when the tab is hidden, or when its visible pause button is pressed. Reduced-motion preference selects the static still; no-JavaScript visitors also get the still and a fully expanded mobile navigation. Dark is the intentional theme for both OS preferences. Chinese uses native system fallbacks, including `Noto Sans CJK TC` when available.
+
+`python3 scripts/make-still.py` is an optional artwork-authoring tool using CairoSVG and Pillow, already available in the authoring environment. It is not needed for deployment or routine content edits. Keep its geometry in sync with `assets/site.js` if changing the artwork.
+
+## Verification
+
+```sh
+python3 scripts/verify.py
+python3 scripts/check-site.py
+node --check assets/site.js
+node --check site-config.js
+node scripts/check-behavior.cjs
+python3 scripts/screenshots.py
+```
+
+The link checker verifies local paths, anchor targets, language-switch round trips, config keys, language metadata, forbidden copy and local-only loading references. It never visits external links. The behavioral harness covers menu actions, config hydration, pause/resume, visibility and reduced motion; it is not a substitute for a real browser.
+
+The screenshot script uses installed `google-chrome --headless --disable-gpu --screenshot` at 1440×900 and 390×844 for every page. Outputs and diagnostics go to `_screenshots/`. Use `--home-only --label iteration-1` and `--home-only --label iteration-2` for successive homepage reviews.
+
+**Environment limitation:** Chrome currently aborts before loading a page because the execution sandbox denies a required socket operation. No browser screenshots or 60 fps measurement could be produced here. See `HANDOFF.md` and `_screenshots/browser-final.json`. Actual browser review at 360, 390, 768, 1024 and 1440 px, keyboard navigation, no-JavaScript and reduced-motion checks remain required before launch. The artwork preview PNGs and `home-composition-study.png` are design renders, not webpage screenshots or validation of the browser’s layout.
+
+## Deploying later
+
+Nothing has been deployed or pushed. Upload only the runtime files. Do not publish `_original/`, `_reference/`, `_screenshots/`, scripts, logs, the brief or handoff material. `robots.txt` is not an access-control mechanism.
+
+For convenience, this optional packaging command copies the already-finished static files into `_publish/`:
+
+```sh
+python3 scripts/package.py
+```
+
+An allowlisted `biglup-static.zip` is also included; recreate it with `python3 scripts/package-site.py`. Neither packaging utility compiles or deploys anything. You can also copy the following by hand: `index.html`, `404.html`, `en/`, `zh-TW/`, `assets/`, `site-config.js`, `favicon.ico`, `favicon.png`, `sitemap.xml`, `robots.txt`, `.nojekyll`.
+
+### GitHub Pages
+
+Put the contents of `_publish/` in the root of a dedicated Pages repository (or its configured `docs/` folder). Configure Pages to serve that branch and folder, without a framework build. `.nojekyll` is included. For `biglup.io`, configure the custom domain and DNS separately; a `CNAME` is intentionally not included. For a repository subpath or a different domain, edit `publicUrl` in `site-config.js` and run the optional HTML refresh utility before publishing. The root `404.html` is the host fallback; localized 404 files are also directly available. The root 404 is self-contained, so its styling also works at nested missing URLs. Its script derives the hosting base from `publicUrl` for home links on HTTP; direct file links remain relative. For no-JavaScript visitors at arbitrary nested missing URLs, configure the host to serve or redirect to the actual `/404.html` path (including any hosting base path).
+
+### Cloudflare Pages
+
+Create a static Pages deployment and upload the contents of `_publish/` using the host's static-file upload flow. No framework preset or build command is needed. The output directory is the folder containing `index.html`; include the root `404.html` for static missing-route handling. Configure the custom domain separately and verify its missing-route behavior. Do not add an SPA catch-all redirect.
+
+Deployment instructions describe the static-file requirements; provider dashboard labels and external link availability were not checked because the brief prohibits outside-service calls.

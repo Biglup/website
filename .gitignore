@@ -1,0 +1,10 @@
+_original/
+_reference/
+_screenshots/
+_publish/
+_codex.log
+BRIEF.md
+HANDOFF.md
+biglup-static.zip
+__pycache__/
+scripts/
