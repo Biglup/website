@@ -144,7 +144,7 @@ html[lang="zh-TW"] .item h3, html[lang="zh-TW"] .subhead { letter-spacing: 0; }
 .feature-media { grid-column: 7 / 13; }
 .code { margin: 0; }
 .code-box { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
-.code-bar { display: flex; gap: 4px; padding: var(--s1); border-bottom: 1px solid var(--line); }
+.code-bar { display: flex; flex-wrap: wrap; gap: 4px; padding: var(--s1); border-bottom: 1px solid var(--line); }
 .code-bar button { background: none; border: 0; border-radius: 6px; padding: var(--s1) var(--s2); font-size: var(--t-sm); color: var(--muted); cursor: pointer; }
 .code-bar button:hover { color: var(--text); }
 .code-bar button[aria-selected="true"] { background: #18221c; color: var(--text); }

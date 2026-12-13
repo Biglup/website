@@ -14,6 +14,20 @@
       "sha256": "9fa0bf99c0408334940ac882e8bf97473161078264ea501c579fd48935fbb884"
     },
     {
+      "language": "C++",
+      "id": "cpp",
+      "source": "https://github.com/Biglup/cometa.cpp (main at 3d6042d8ebe0)",
+      "start": 54,
+      "end": 65,
+      "repo": "https://github.com/Biglup/cometa.cpp",
+      "path": "examples/send_lovelace_example.cpp",
+      "file": "assets/code/send_lovelace_example.cpp",
+      "filename": "send_lovelace_example.cpp",
+      "url": "https://github.com/Biglup/cometa.cpp/blob/main/examples/send_lovelace_example.cpp#L54-L65",
+      "note": "Contiguous lines, common indentation removed.",
+      "sha256": "49f16ba45b3369097e36261863cfff7b08e0622f67d4dae90962d3d43b1fc930"
+    },
+    {
       "language": "Python",
       "source": "/home/angel/sources/python/cometa.py/examples/send_lovelace_example.py",
       "start": 89,
@@ -38,6 +52,34 @@
       "url": "https://github.com/Biglup/cometa.js/blob/main/examples/src/send-lovelace-example.ts#L71-L82",
       "note": "Contiguous lines, common indentation removed.",
       "sha256": "08a1919812a591db741f1eb90430eb804c14ff72f1f3b0d30065b26571b7cc4e"
+    },
+    {
+      "language": "Haskell",
+      "id": "haskell",
+      "source": "https://github.com/Biglup/cometa.hs (main at 530692e62dcc)",
+      "start": 59,
+      "end": 68,
+      "repo": "https://github.com/Biglup/cometa.hs",
+      "path": "examples/SendLovelace.hs",
+      "file": "assets/code/SendLovelace.hs",
+      "filename": "SendLovelace.hs",
+      "url": "https://github.com/Biglup/cometa.hs/blob/main/examples/SendLovelace.hs#L59-L68",
+      "note": "Contiguous lines, common indentation removed.",
+      "sha256": "d8e1cbd7fa92be82049244c51230e02cd0d90b539fccc567dd504ccf43d12905"
+    },
+    {
+      "language": "Lean",
+      "id": "lean",
+      "source": "https://github.com/Biglup/cometa.lean (main at 3b374a082ebe)",
+      "start": 46,
+      "end": 59,
+      "repo": "https://github.com/Biglup/cometa.lean",
+      "path": "Examples/BuildTransaction.lean",
+      "file": "assets/code/BuildTransaction.lean",
+      "filename": "BuildTransaction.lean",
+      "url": "https://github.com/Biglup/cometa.lean/blob/main/Examples/BuildTransaction.lean#L46-L59",
+      "note": "Contiguous lines, common indentation removed.",
+      "sha256": "f35b3091d8f1af63dd3552b836942514f592318e404e053c3d5c6afe05642e37"
     }
   ],
   "screens": [

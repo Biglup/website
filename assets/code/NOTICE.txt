@@ -1,7 +1,10 @@
 Code excerpts from Biglup Labs repositories.
-C: Copyright 2024 Biglup Labs. Python and TypeScript: Copyright 2025 Biglup Labs.
+C: Copyright 2024 Biglup Labs. Python and TypeScript: Copyright 2025 Biglup Labs. C++, Haskell and Lean: Copyright 2026 Biglup Labs.
 Licensed under the Apache License, Version 2.0; see LICENSE-Apache-2.0.txt.
 The files are excerpts (contiguous lines, common indentation removed), not standalone programs. Sources:
 https://github.com/Biglup/cardano-c (examples/src/send_lovelace_example.c, lines 125-136)
 https://github.com/Biglup/cometa.py (examples/send_lovelace_example.py, lines 89-101)
 https://github.com/Biglup/cometa.js (examples/src/send-lovelace-example.ts, lines 71-82)
+https://github.com/Biglup/cometa.cpp (examples/send_lovelace_example.cpp, lines 54-65)
+https://github.com/Biglup/cometa.hs (examples/SendLovelace.hs, lines 59-68)
+https://github.com/Biglup/cometa.lean (Examples/BuildTransaction.lean, lines 46-59)
