@@ -2,53 +2,48 @@
   "code": [
     {
       "language": "C",
-      "source": "/home/angel/sources/c/cardano-c/examples/src/bip39_example.c",
-      "start": 95,
-      "end": 110,
-      "file": "assets/code/bip39_example.c",
-      "filename": "bip39_example.c",
+      "source": "/home/angel/sources/c/cardano-c/examples/src/send_lovelace_example.c",
+      "start": 125,
+      "end": 136,
       "repo": "https://github.com/Biglup/cardano-c",
-      "sha256": "66836a453652eaaaf7d8fd0631a71d55deae41886742afe8bedf24309408989b"
+      "path": "examples/src/send_lovelace_example.c",
+      "file": "assets/code/send_lovelace_example.c",
+      "filename": "send_lovelace_example.c",
+      "url": "https://github.com/Biglup/cardano-c/blob/main/examples/src/send_lovelace_example.c#L125-L136",
+      "note": "Contiguous lines, common indentation removed.",
+      "sha256": "9fa0bf99c0408334940ac882e8bf97473161078264ea501c579fd48935fbb884"
     },
     {
       "language": "Python",
-      "source": "/home/angel/sources/python/cometa.py/examples/bip39_example.py",
-      "start": 63,
-      "end": 76,
-      "file": "assets/code/bip39_example.py",
-      "filename": "bip39_example.py",
+      "source": "/home/angel/sources/python/cometa.py/examples/send_lovelace_example.py",
+      "start": 89,
+      "end": 101,
       "repo": "https://github.com/Biglup/cometa.py",
-      "sha256": "194cd7dbf0afbf36ba1467ec43a72691131a286c46a5c472f8d72a7ee7e3e2da"
+      "path": "examples/send_lovelace_example.py",
+      "file": "assets/code/send_lovelace_example.py",
+      "filename": "send_lovelace_example.py",
+      "url": "https://github.com/Biglup/cometa.py/blob/main/examples/send_lovelace_example.py#L89-L101",
+      "note": "Contiguous lines, common indentation removed.",
+      "sha256": "a5fa303b054628b10f7a45bb05a3f35715bd97b10cf3d0ff61bc1807e718e338"
     },
     {
       "language": "TypeScript",
-      "source": "/home/angel/sources/angel/js/cometa.js/examples/src/bip39-example.ts",
-      "start": 43,
-      "end": 55,
-      "file": "assets/code/bip39-example.ts",
-      "filename": "bip39-example.ts",
+      "source": "/home/angel/sources/angel/js/cometa.js/examples/src/send-lovelace-example.ts",
+      "start": 71,
+      "end": 82,
       "repo": "https://github.com/Biglup/cometa.js",
-      "sha256": "ddfc276c4e2e4f52aafb2d477cb3eae4b95126ddb269d35c17332071814b5a79"
+      "path": "examples/src/send-lovelace-example.ts",
+      "file": "assets/code/send-lovelace-example.ts",
+      "filename": "send-lovelace-example.ts",
+      "url": "https://github.com/Biglup/cometa.js/blob/main/examples/src/send-lovelace-example.ts#L71-L82",
+      "note": "Contiguous lines, common indentation removed.",
+      "sha256": "08a1919812a591db741f1eb90430eb804c14ff72f1f3b0d30065b26571b7cc4e"
     }
   ],
   "screens": [
     {
-      "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/main_menu_views/MainMenuView.png",
-      "file": "assets/signer/menu.webp",
-      "width": 240,
-      "height": 240,
-      "caption": {
-        "en": "Scan, seeds, tools and settings",
-        "zh-TW": "掃描、種子、工具與設定"
-      },
-      "alt": {
-        "en": "Cardano SeedSigner: scan, seeds, tools and settings.",
-        "zh-TW": "Cardano SeedSigner：掃描、種子、工具與設定畫面。"
-      },
-      "sha256": "e67cdb1b9cbdecb3bd430c564851135a6df06df69f7e7f58148728bc20afbfb3"
-    },
-    {
       "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/cardano_tx_views/CardanoTxOverviewView.png",
+      "source_sha256": "7bdbafc1826515c6b40c657dbbdcb7ce123e96c13377283c8f223f0d1fb3c5a3",
       "file": "assets/signer/overview.webp",
       "width": 240,
       "height": 240,
@@ -57,28 +52,14 @@
         "zh-TW": "交易總覽"
       },
       "alt": {
-        "en": "Cardano SeedSigner: transaction overview.",
-        "zh-TW": "Cardano SeedSigner：交易總覽畫面。"
+        "en": "Cardano SeedSigner screen: transaction overview.",
+        "zh-TW": "Cardano SeedSigner 畫面：交易總覽。"
       },
       "sha256": "959a071fcefb2c67041f6fecf0cd776f5c10d2b09aefa4379aca41beeae6ed5c"
     },
     {
-      "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/cardano_tx_views/SeqReview_fee.png",
-      "file": "assets/signer/fee.webp",
-      "width": 240,
-      "height": 240,
-      "caption": {
-        "en": "Transaction fee",
-        "zh-TW": "交易手續費"
-      },
-      "alt": {
-        "en": "Cardano SeedSigner: transaction fee.",
-        "zh-TW": "Cardano SeedSigner：交易手續費畫面。"
-      },
-      "sha256": "73491d632750c8f29d0e510abfedc402a02af902c89ae07115413e40bedb6a48"
-    },
-    {
       "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/cardano_tx_views/SigningKeys_ordinary_payment.png",
+      "source_sha256": "aea8f3d15666d11fe467119c04d4f98a17b5f544b8828ddecab03d97faa273b3",
       "file": "assets/signer/key.webp",
       "width": 240,
       "height": 240,
@@ -87,23 +68,24 @@
         "zh-TW": "簽署金鑰與衍生路徑"
       },
       "alt": {
-        "en": "Cardano SeedSigner: signing key and derivation path.",
-        "zh-TW": "Cardano SeedSigner：簽署金鑰與衍生路徑畫面。"
+        "en": "Cardano SeedSigner screen: signing key and derivation path.",
+        "zh-TW": "Cardano SeedSigner 畫面：簽署金鑰與衍生路徑。"
       },
       "sha256": "e3e7ae9d04a3e2351a0fb522d3d0f7cd155af196518cea38f0aff6146e050032"
     },
     {
       "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/cardano_tx_views/CardanoTxSignView.png",
+      "source_sha256": "dc5b53df27a2b75591b0d25cd94440aae442fcaa7920b4be57866b3100674070",
       "file": "assets/signer/confirm.webp",
       "width": 240,
       "height": 240,
       "caption": {
         "en": "Signing confirmation",
-        "zh-TW": "簽署確認"
+        "zh-TW": "確認簽署"
       },
       "alt": {
-        "en": "Cardano SeedSigner: signing confirmation.",
-        "zh-TW": "Cardano SeedSigner：簽署確認畫面。"
+        "en": "Cardano SeedSigner screen: signing confirmation.",
+        "zh-TW": "Cardano SeedSigner 畫面：確認簽署。"
       },
       "sha256": "855eeac3c653973ecd283c52def77af14eeba7cc8760d075412024270bcdba99"
     }

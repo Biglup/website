@@ -1,7 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /_original/
-Disallow: /_reference/
-Disallow: /_screenshots/
-Disallow: /scripts/
 Sitemap: https://biglup.io/sitemap.xml

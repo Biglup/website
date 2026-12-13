@@ -1,34 +1,85 @@
 'use strict';
+/* Biglup Labs site behavior: menu, code tabs, active section, language switch, hero animation.
+   No dependencies and no network requests. */
 document.documentElement.classList.remove('no-js');
+
+// Remember an explicit language choice; the root index.html reads 'biglup-lang'.
+document.addEventListener('click', event => {
+  const link = event.target.closest && event.target.closest('a[hreflang]');
+  if (!link) return;
+  const match = /(?:^|\/)(en|zh-TW)\//.exec(link.href);
+  if (match) { try { localStorage.setItem('biglup-lang', match[1]); } catch (_) { /* storage may be blocked */ } }
+});
+
+// Mobile menu.
+(() => {
+  const button = document.querySelector('.menu-button'), nav = document.querySelector('.nav');
+  if (!button || !nav) return;
+  const setOpen = open => { nav.classList.toggle('open', open); button.setAttribute('aria-expanded', String(open)); };
+  button.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  nav.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); button.focus(); } });
+  document.addEventListener('click', event => { if (!nav.contains(event.target) && !button.contains(event.target)) setOpen(false); });
+  matchMedia('(min-width: 1161px)').addEventListener('change', event => { if (event.matches) setOpen(false); });
+})();
+
+// Code tabs (WAI-ARIA tabs pattern).
+document.querySelectorAll('[data-tabs]').forEach(box => {
+  const tabs = Array.from(box.querySelectorAll('[role="tab"]'));
+  const select = (index, focus) => {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== index;
+    });
+    if (focus) tabs[index].focus();
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(index, false));
+    tab.addEventListener('keydown', event => {
+      const next = {ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1}[event.key];
+      if (next !== undefined) { event.preventDefault(); select(next, true); }
+    });
+  });
+});
+
+// Highlight the current section in the nav and keep it in the language switch link.
+(() => {
+  const sections = Array.from(document.querySelectorAll('main > section[id]'));
+  const links = Array.from(document.querySelectorAll('.nav a[data-section]'));
+  const switches = Array.from(document.querySelectorAll('.lang-switch'));
+  const header = document.querySelector('.site-header');
+  if (!sections.length) return;
+  let current = null;
+  const targetHash = () => {
+    // A subsection hash (e.g. #cardano-c) wins while it is still the active section's content.
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    return el && current && current.contains(el) ? '#' + id : current && current.id !== 'top' ? '#' + current.id : '';
+  };
+  const sync = () => switches.forEach(a => { a.setAttribute('href', a.getAttribute('href').split('#')[0] + targetHash()); });
+  const update = () => {
+    const line = (header ? header.getBoundingClientRect().height : 0) + innerHeight * 0.25;
+    let active = sections[0];
+    for (const section of sections) if (section.getBoundingClientRect().top <= line) active = section;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = sections[sections.length - 1];
+    if (active !== current) {
+      current = active;
+      links.forEach(a => a.dataset.section === active.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    }
+    sync();
+  };
+  let queued = false;
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } }, {passive: true});
+  addEventListener('resize', update, {passive: true});
+  addEventListener('hashchange', update);
+  update();
+})();
+
+// Hero animation. Paused off-screen, when the tab is hidden, on request, or for reduced motion.
 (() => {
   const language = document.documentElement.lang;
-  const config = window.SITE_CONFIG;
-  function valueAt(path) { return path.split('.').reduce((value, key) => value && value[key], config); }
-  document.querySelectorAll('[data-config]').forEach(el => {
-    let value = valueAt(el.dataset.config);
-    if (value && typeof value === 'object') value = value[language];
-    if (value != null) el.textContent = value;
-  });
-  document.querySelectorAll('[data-email]').forEach(el => { el.href = 'mailto:' + config.email + (el.dataset.email ? '?subject=' + encodeURIComponent(el.dataset.email) : ''); });
-  document.querySelectorAll('[data-config-href]').forEach(el => { el.href = valueAt(el.dataset.configHref); });
-  document.querySelectorAll('[data-technologies]').forEach(el => {
-    const items = config.technologies[el.dataset.technologies].items[language].split('·');
-    el.replaceChildren(...items.map(item => { const chip = document.createElement('li'); chip.textContent = item.trim(); return chip; }));
-  });
-  const toggle = document.querySelector('.menu-toggle'), nav = document.querySelector('.nav');
-  if (toggle && nav) {
-    const close = () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); };
-    toggle.addEventListener('click', () => { const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); });
-    nav.addEventListener('click', event => { if (event.target.closest && event.target.closest('a')) close(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('open')) { close(); toggle.focus(); } });
-    document.addEventListener('click', event => { if (!nav.contains(event.target) && !toggle.contains(event.target)) close(); });
-    matchMedia('(min-width:1281px)').addEventListener('change', event => { if(event.matches) close(); });
-  }
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), {threshold: .08});
-    document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('pending'); observer.observe(el); } });
-  }
   const canvas = document.querySelector('#network');
   if (!canvas) return;
   const ctx = canvas.getContext('2d', { alpha: true });
@@ -92,7 +143,7 @@ document.documentElement.classList.remove('no-js');
     for(let i=0;i<8;i++){const p=point(time*.06+i*.78,i*.8),scale=Math.max(w*.235,195),x=cx+p.x*scale,y=cy+p.y*scale;const glow=ctx.createRadialGradient(x,y,0,x,y,8);glow.addColorStop(0,'#dcffeccc');glow.addColorStop(.2,'#bcffd666');glow.addColorStop(1,'#bcffd600');ctx.fillStyle=glow;ctx.fillRect(x-8,y-8,16,16);}
   }
   function tick(now){frame=0;if(last)time+=Math.min((now-last)/1000,.05);last=now;draw();frame=requestAnimationFrame(tick);}
-  function update(){cancelAnimationFrame(frame);frame=0;last=0;const moving=!manualPause&&!reducedMotion.matches;canvas.hidden=reducedMotion.matches;canvas.parentElement.classList.toggle('live',!reducedMotion.matches);control.hidden=reducedMotion.matches;control.textContent=language==='zh-TW'?(manualPause?'播放動態 ↗':'暫停動態 Ⅱ'):(manualPause?'Play motion ↗':'Pause motion Ⅱ');control.setAttribute('aria-pressed',String(manualPause));if(moving&&visible&&!document.hidden)frame=requestAnimationFrame(tick);}
+  function update(){cancelAnimationFrame(frame);frame=0;last=0;const moving=!manualPause&&!reducedMotion.matches;canvas.hidden=reducedMotion.matches;canvas.parentElement.classList.toggle('live',!reducedMotion.matches);control.hidden=reducedMotion.matches;control.textContent=language==='zh-TW'?(manualPause?'播放動畫':'暫停動畫'):(manualPause?'Play animation':'Pause animation');if(moving&&visible&&!document.hidden)frame=requestAnimationFrame(tick);}
   control.addEventListener('click',()=>{manualPause=!manualPause;update();});
   hero.addEventListener('pointermove',event=>{if(event.pointerType==='mouse'){const r=hero.getBoundingClientRect();pointerX=(event.clientX-r.left)/w-.5;pointerY=(event.clientY-r.top)/h-.5;}},{passive:true});
   hero.addEventListener('pointerleave',()=>{pointerX=pointerY=0;});
@@ -100,89 +151,3 @@ document.documentElement.classList.remove('no-js');
   document.addEventListener('visibilitychange',update);reducedMotion.addEventListener('change',update);
   new ResizeObserver(resize).observe(hero);control.hidden=false;resize();update();
 })();
-
-;(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.language,a.mobile-language,a[hreflang]');if(!a)return;var h=a.getAttribute('href')||'';var m=/(^|\/)(en|zh-TW)\//.exec(a.href);if(m)localStorage.setItem('biglup-lang',m[2])})}catch(e){}})();
-
-// Local code examples: first panel is usable without JavaScript.
-(() => {
-  document.querySelectorAll('[data-code-window]').forEach(window => {
-    const list = window.querySelector('.code-tabs');
-    const tabs = Array.from(list.querySelectorAll('button'));
-    const panels = Array.from(window.querySelectorAll('.code-sample'));
-    function select(index, focus = false) {
-      tabs.forEach((tab, i) => {
-        tab.setAttribute('aria-selected', String(i === index));
-        tab.tabIndex = i === index ? 0 : -1;
-        panels[i].hidden = i !== index;
-      });
-      if (focus) tabs[index].focus();
-    }
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => select(index));
-      tab.addEventListener('keydown', event => {
-        const target = {ArrowRight:(index + 1) % tabs.length, ArrowLeft:(index + tabs.length - 1) % tabs.length, Home:0, End:tabs.length - 1}[event.key];
-        if (target !== undefined) { event.preventDefault(); select(target, true); }
-      });
-    });
-    select(0);
-    list.hidden = false;
-  });
-})();
-
-// Section navigation uses native anchors; scroll observation never moves focus or scrolls.
-(() => {
-  const sections = Array.from(document.querySelectorAll('main > section[id]'));
-  if (!sections.length) return;
-  const links = Array.from(document.querySelectorAll('.nav [data-section]'));
-  const languages = Array.from(document.querySelectorAll('a.language, a.mobile-language'));
-  const header = document.querySelector('.header');
-  let current = '';
-  function sectionForHash() {
-    let id;
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return null; }
-    const target = document.getElementById(id);
-    return target && sections.find(section => section === target || section.contains(target));
-  }
-  function syncLanguages() {
-    languages.forEach(link => {
-      const base = link.getAttribute('href').split('#')[0];
-      link.setAttribute('href', base + location.hash);
-    });
-  }
-  function activate(section, updateHash) {
-    if (!section) return;
-    links.forEach(link => {
-      if (link.dataset.section === section.id) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
-    if (updateHash && section.id !== current && sectionForHash() !== section) {
-      // replaceState also preserves the host subdirectory, query string and Back history.
-      try { history.replaceState(null, '', '#' + section.id); } catch (_) { /* file hosts may restrict history */ }
-    }
-    current = section.id;
-    syncLanguages();
-  }
-  function hashChanged() { activate(sectionForHash() || sections[0], false); }
-  hashChanged();
-  window.addEventListener('hashchange', hashChanged);
-  window.addEventListener('popstate', hashChanged);
-  if (!('IntersectionObserver' in window)) return;
-  let observer;
-  function observeSections() {
-    if (observer) observer.disconnect();
-    // A thin observation strip just below the sticky bar handles arbitrarily tall sections.
-    const top = Math.min((header ? header.getBoundingClientRect().height : 0) + 25, innerHeight - 2);
-    observer = new IntersectionObserver(() => {
-      let active = sections[0];
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top <= top) active = section;
-      }
-      activate(active, true);
-    }, {rootMargin: `-${top}px 0px -${Math.max(0, innerHeight - top - 1)}px 0px`, threshold: 0});
-    sections.forEach(section => observer.observe(section));
-  }
-  observeSections();
-  window.addEventListener('resize', observeSections, {passive:true});
-})();
-
-;(function(){var b=document.querySelector('.back-to-top');if(!b)return;var f=function(){b.classList.toggle('show',window.scrollY>window.innerHeight*0.8)};addEventListener('scroll',f,{passive:true});f()})();
