@@ -19,9 +19,10 @@ document.documentElement.classList.remove('no-js');
   if (toggle && nav) {
     const close = () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); };
     toggle.addEventListener('click', () => { const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); });
+    nav.addEventListener('click', event => { if (event.target.closest && event.target.closest('a')) close(); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('open')) { close(); toggle.focus(); } });
     document.addEventListener('click', event => { if (!nav.contains(event.target) && !toggle.contains(event.target)) close(); });
-    matchMedia('(min-width:821px)').addEventListener('change', event => { if(event.matches) close(); });
+    matchMedia('(min-width:1281px)').addEventListener('change', event => { if(event.matches) close(); });
   }
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
@@ -127,3 +128,61 @@ document.documentElement.classList.remove('no-js');
     list.hidden = false;
   });
 })();
+
+// Section navigation uses native anchors; scroll observation never moves focus or scrolls.
+(() => {
+  const sections = Array.from(document.querySelectorAll('main > section[id]'));
+  if (!sections.length) return;
+  const links = Array.from(document.querySelectorAll('.nav [data-section]'));
+  const languages = Array.from(document.querySelectorAll('a.language, a.mobile-language'));
+  const header = document.querySelector('.header');
+  let current = '';
+  function sectionForHash() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return null; }
+    const target = document.getElementById(id);
+    return target && sections.find(section => section === target || section.contains(target));
+  }
+  function syncLanguages() {
+    languages.forEach(link => {
+      const base = link.getAttribute('href').split('#')[0];
+      link.setAttribute('href', base + location.hash);
+    });
+  }
+  function activate(section, updateHash) {
+    if (!section) return;
+    links.forEach(link => {
+      if (link.dataset.section === section.id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    if (updateHash && section.id !== current && sectionForHash() !== section) {
+      // replaceState also preserves the host subdirectory, query string and Back history.
+      try { history.replaceState(null, '', '#' + section.id); } catch (_) { /* file hosts may restrict history */ }
+    }
+    current = section.id;
+    syncLanguages();
+  }
+  function hashChanged() { activate(sectionForHash() || sections[0], false); }
+  hashChanged();
+  window.addEventListener('hashchange', hashChanged);
+  window.addEventListener('popstate', hashChanged);
+  if (!('IntersectionObserver' in window)) return;
+  let observer;
+  function observeSections() {
+    if (observer) observer.disconnect();
+    // A thin observation strip just below the sticky bar handles arbitrarily tall sections.
+    const top = Math.min((header ? header.getBoundingClientRect().height : 0) + 25, innerHeight - 2);
+    observer = new IntersectionObserver(() => {
+      let active = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= top) active = section;
+      }
+      activate(active, true);
+    }, {rootMargin: `-${top}px 0px -${Math.max(0, innerHeight - top - 1)}px 0px`, threshold: 0});
+    sections.forEach(section => observer.observe(section));
+  }
+  observeSections();
+  window.addEventListener('resize', observeSections, {passive:true});
+})();
+
+;(function(){var b=document.querySelector('.back-to-top');if(!b)return;var f=function(){b.classList.toggle('show',window.scrollY>window.innerHeight*0.8)};addEventListener('scroll',f,{passive:true});f()})();

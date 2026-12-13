@@ -9,10 +9,14 @@ window.SITE_CONFIG = {
     "en": "Taipei, Taiwan",
     "zh-TW": "台灣・台北"
   },
+  "address": {
+    "en": "Section 4, Ren'ai Rd., Xinyi Dist., Taipei 11049, Taiwan",
+    "zh-TW": "11049 台北市信義區仁愛路四段"
+  },
   "registrationNumber": "90027698",
   "registeredOn": {
     "en": "October 27, 2022",
-    "zh-TW": "2022 年十月 27 日"
+    "zh-TW": "2022 年 10 月 27 日"
   },
   "founder": "Angel Castillo",
   "github": "https://github.com/Biglup",
