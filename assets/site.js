@@ -45,27 +45,28 @@ document.querySelectorAll('[data-tabs]').forEach(box => {
 
 // Highlight the current section in the nav and keep it in the language switch link.
 (() => {
-  const sections = Array.from(document.querySelectorAll('main > section[id]'));
-  const links = Array.from(document.querySelectorAll('.nav a[data-section]'));
+  const sections = Array.from(document.querySelectorAll('main > section[id], .chapter-body > section[id]'));
+  const links = Array.from(document.querySelectorAll('a[data-section]'));
   const switches = Array.from(document.querySelectorAll('.lang-switch'));
   const header = document.querySelector('.site-header');
   if (!sections.length) return;
   let current = null;
   const targetHash = () => {
     // A subsection hash (e.g. #cardano-c) wins while it is still the active section's content.
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (_) { id = ''; }
     const el = id && document.getElementById(id);
     return el && current && current.contains(el) ? '#' + id : current && current.id !== 'top' ? '#' + current.id : '';
   };
   const sync = () => switches.forEach(a => { a.setAttribute('href', a.getAttribute('href').split('#')[0] + targetHash()); });
   const update = () => {
     const line = (header ? header.getBoundingClientRect().height : 0) + innerHeight * 0.25;
-    let active = sections[0];
+    let active = sections[0].parentElement.id === 'main' ? sections[0] : null;
     for (const section of sections) if (section.getBoundingClientRect().top <= line) active = section;
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = sections[sections.length - 1];
     if (active !== current) {
       current = active;
-      links.forEach(a => a.dataset.section === active.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      links.forEach(a => active && a.dataset.section === active.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     }
     sync();
   };

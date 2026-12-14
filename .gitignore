@@ -14,3 +14,7 @@ BRIEF-3.md
 _codex3.log
 BRIEF-4.md
 _codex4.log
+BRIEF-*.md
+_codex*.log
+HANDOFF-*.md
+todo/
