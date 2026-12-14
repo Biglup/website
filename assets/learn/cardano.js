@@ -589,7 +589,7 @@
   function twoPhaseLab(box) {
     const labels = {
       inputs: t('Phase 1: every input is unspent', '第一階段：所有輸入都尚未花費'),
-      interval: t('Phase 1: the slot lies in the validity interval', '第一階段：目前的 slot 落在有效區間內'),
+      interval: t('Phase 1: the slot lies in the validity interval', '第一階段：目前的時段落在有效區間內'),
       fee: t('Phase 1: the fee covers size and declared budget', '第一階段：手續費足以支付交易大小與宣告的預算'),
       signature: t('Phase 1: the required signatures are present', '第一階段：必要的簽章齊全'),
       'min-ada': t('Phase 1: every output holds its minimum ada', '第一階段：每筆輸出都達到最低 ada 要求'),

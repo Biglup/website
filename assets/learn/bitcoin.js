@@ -781,9 +781,9 @@
         'checksig-false': t('Simulated check: the signature does not belong to this public key, so the empty value (false) is pushed.', '模擬檢查：簽章不屬於這把公鑰，因此推入空值（假）。'),
         'multisig-true': t('Simulated check: every signature matched a public key, in the order of the keys, so 1 (true) is pushed. The extra empty item below the signatures was consumed too.', '模擬檢查：每個簽章都依公鑰的順序配對成功，因此推入 1（真）。簽章下方多出的空值也一併被取走。'),
         'multisig-false': t('Simulated check: the signatures do not match two of the keys in key order, so the empty value (false) is pushed.', '模擬檢查：簽章無法依公鑰順序配對到兩把公鑰，因此推入空值（假）。'),
-        'underflow': t('The opcode needs more items than the stack holds. The script fails here.', '這個操作碼需要的元素比堆疊上的多。指令碼在這一步失敗。'),
+        'underflow': t('The opcode needs more items than the stack holds. The script fails here.', '這個運算碼需要的元素比堆疊上的多。指令碼在這一步失敗。'),
         'dummy': t('The extra item that OP_CHECKMULTISIG removes must be empty, and here it is not. The script fails here.', 'OP_CHECKMULTISIG 額外取走的那個元素必須是空值，這裡卻不是。指令碼在這一步失敗。'),
-        'unknown': t('Unknown opcode.', '未知的操作碼。')
+        'unknown': t('Unknown opcode.', '未知的運算碼。')
       }[code];
     }
     /** Show the program, the stack after the last executed step and what that step did. */

@@ -1,5 +1,5 @@
 /* Ethereum and EVM part: the small tables that its widgets draw. */
-[data-widget="accounts"] table, [data-widget="evm-stepper"] table, [data-widget="allowance"] table, [data-widget="reentrancy"] table { min-width: 0; margin: var(--s2) 0; font-family: var(--mono); font-size: var(--t-sm); }
+[data-widget="accounts"] table, [data-widget="evm-stepper"] table, [data-widget="allowance"] table, [data-widget="reentrancy"] table { margin: var(--s2) 0; font-family: var(--mono); font-size: var(--t-sm); }
 [data-widget="accounts"] caption, [data-widget="evm-stepper"] caption, [data-widget="allowance"] caption, [data-widget="reentrancy"] caption { margin: 0 0 var(--s1); font-size: var(--t-sm); color: var(--muted); }
 [data-widget="accounts"] :is(th, td), [data-widget="evm-stepper"] :is(th, td), [data-widget="allowance"] :is(th, td), [data-widget="reentrancy"] :is(th, td) { padding: var(--s1) var(--s2) var(--s1) 0; overflow-wrap: anywhere; }
 [data-widget="accounts"] tbody th, [data-widget="evm-stepper"] tbody th, [data-widget="allowance"] tbody th, [data-widget="reentrancy"] tbody th { min-width: 0; }

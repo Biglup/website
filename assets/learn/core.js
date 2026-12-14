@@ -1,6 +1,6 @@
 'use strict';
 /* Learn course runtime: the widget registry and its helpers, the check yourself block, reading
-   marks, the course menu and keyboard access to wide diagrams. Part scripts (assets/learn/<part>.js) load after this
+   marks, the course menu, the position of the chapter list and keyboard access to wide diagrams. Part scripts (assets/learn/<part>.js) load after this
    file and register their widgets through window.BiglupLearn. No dependencies and no network requests. */
 (() => {
   const progressKey = 'biglup-learn-progress';
@@ -70,6 +70,19 @@
   }
 
   /**
+   * Break a score down by group, for a block that mixes questions from several parts.
+   * @param {Array<{group: string, answer: (boolean|null)}>} entries One entry per question, in page
+   *   order. The answer is true, false or null, as for scoreAnswers.
+   * @returns {Array<{group: string, total: number, answered: number, correct: number}>} One score
+   *   per group, in the order in which the groups first appear.
+   */
+  function scoreGroups(entries) {
+    const groups = new Map();
+    for (const entry of entries) groups.set(entry.group, [...(groups.get(entry.group) || []), entry.answer]);
+    return [...groups].map(([group, answers]) => ({group, ...scoreAnswers(answers)}));
+  }
+
+  /**
    * Read the stored reading marks. Anything that is not a list of known chapter slugs is dropped.
    * @param {string|null} raw The stored value.
    * @param {string[]} known The chapter slugs of the course, in order.
@@ -92,8 +105,22 @@
     return read.includes(slug) ? read.filter(item => item !== slug) : [...read, slug];
   }
 
+  /**
+   * How far a scrolling list has to be scrolled so that one of its items sits in the middle of
+   * what is shown. An item that is shown in full without scrolling leaves the list at its start.
+   * @param {number} top The distance from the start of the list to the top of the item.
+   * @param {number} height The height of the item.
+   * @param {number} view The height of the part of the list that is shown.
+   * @param {number} full The height of the whole list.
+   * @returns {number} The scroll position, between zero and the end of the list.
+   */
+  function scrollToShow(top, height, view, full) {
+    if (top + height <= view) return 0;
+    return Math.max(0, Math.min(Math.round(top - (view - height) / 2), full - view));
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {createRegistry, scoreAnswers, parseProgress, toggleProgress};
+    module.exports = {createRegistry, scoreAnswers, scoreGroups, parseProgress, toggleProgress, scrollToShow};
   }
   if (typeof document === 'undefined') return;
 
@@ -184,25 +211,54 @@
   window.BiglupLearn = {register: registry.register, t, action, control, output, say, trace, text, field};
 
   /**
-   * Check yourself block: show the explanation of the chosen option and keep a score in page memory.
+   * Check yourself block: show the explanation of the chosen option and keep a score in page
+   * memory. Questions that carry a group, as in the final assessment, also get a score per group,
+   * and a block with a reset button can be cleared.
    * @param {Element} box
    */
   function checkBlock(box) {
     const questions = [...box.querySelectorAll('fieldset')];
-    /** Show how many questions are answered and how many of those answers are correct. */
+    const breakdown = box.querySelector('[data-breakdown]');
+    const reset = control(box, 'reset-check');
+    /**
+     * Whether the option chosen for a question is the correct one.
+     * @param {Element} question
+     * @returns {boolean|null} Null when nothing is chosen yet.
+     */
+    function answerOf(question) {
+      const chosen = question.querySelector('input:checked');
+      return chosen ? chosen.dataset.correct === '1' : null;
+    }
+    /** Show how many questions are answered and how many of those answers are correct, in all and per group. */
     function score() {
-      const result = scoreAnswers(questions.map(question => {
-        const chosen = question.querySelector('input:checked');
-        return chosen ? chosen.dataset.correct === '1' : null;
-      }));
+      const result = scoreAnswers(questions.map(answerOf));
       text(box, '[data-score]', t('Score', '得分') + ' ' + result.correct + ' / ' + result.total + ' · '
         + t('Answered', '已作答') + ' ' + result.answered + ' / ' + result.total);
+      if (reset) reset.disabled = !result.answered;
+      if (!breakdown) return;
+      breakdown.replaceChildren();
+      for (const part of scoreGroups(questions.map(question => ({group: question.dataset.groupLabel, answer: answerOf(question)})))) {
+        const line = document.createElement('li');
+        const missed = part.answered === part.total && part.correct < part.total;
+        line.textContent = part.group + ' · ' + part.correct + ' / ' + part.total
+          + (missed ? ' · ' + t('worth reading again', '建議重讀') : part.answered < part.total ? ' · ' + t('answered', '已作答') + ' ' + part.answered : '');
+        breakdown.append(line);
+      }
     }
     box.addEventListener('change', event => {
       const question = event.target.closest('fieldset');
       text(question, '[data-feedback]', question.querySelector('[data-answer="' + event.target.value + '"]').textContent);
       score();
     });
+    if (reset) {
+      reset.addEventListener('click', () => {
+        for (const question of questions) {
+          question.querySelectorAll('input').forEach(input => { input.checked = false; });
+          text(question, '[data-feedback]', '');
+        }
+        score();
+      });
+    }
     score();
   }
   registry.register('check', checkBlock);
@@ -266,6 +322,20 @@
     });
   }
 
+  /**
+   * Current page: on wide screens the chapter list scrolls on its own, so bring the link of the
+   * open page into view inside it. Only the list moves, at once and never the page. The end of
+   * the list can lie below the window until the page is scrolled, so only the part on screen counts as shown.
+   */
+  function currentPage() {
+    const side = document.querySelector('.course-side');
+    const current = side && side.querySelector('[aria-current="page"]');
+    if (!current || side.scrollHeight <= side.clientHeight) return;
+    const list = side.getBoundingClientRect(), item = current.getBoundingClientRect();
+    const view = Math.min(side.clientHeight, innerHeight - list.top);
+    side.scrollTo({top: scrollToShow(item.top - list.top + side.scrollTop, item.height, view, side.scrollHeight), behavior: 'instant'});
+  }
+
   /** Range sliders: keep the number shown beside a slider's label equal to its value. */
   function sliderValues() {
     document.addEventListener('input', event => {
@@ -298,6 +368,7 @@
     registry.mount(document, (name, error) => console.error('Widget "' + name + '" could not start', error));
     readingMarks();
     courseMenu();
+    currentPage();
     sliderValues();
     wideDiagrams();
   });
