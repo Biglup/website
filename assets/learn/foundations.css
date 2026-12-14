@@ -1,0 +1,19 @@
+/* Foundations part: extra styles for its widgets. Loaded after learn.css on the pages of this part. */
+[data-widget="double-spend"] .nodes { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: var(--s1); list-style: none; margin: var(--s2) 0; padding: 0; }
+[data-widget="double-spend"] .nodes li { display: flex; flex-direction: column; gap: 2px; padding: var(--s1) var(--s2); border: 1px solid var(--rule); border-radius: 5px; background: var(--surface); font-family: var(--mono); font-size: var(--t-sm); color: var(--body); }
+[data-widget="double-spend"] .nodes strong { font-weight: 400; color: var(--muted); }
+[data-widget="double-spend"] .nodes .gone { color: var(--warn); text-decoration: line-through; }
+
+[data-widget="avalanche"] input[type="text"] { width: 20em; }
+[data-widget="avalanche"] .bits { display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 2px; max-width: 480px; margin: var(--s2) 0; }
+[data-widget="avalanche"] .bits i { aspect-ratio: 1; border: 1px solid var(--rule); border-radius: 2px; }
+[data-widget="avalanche"] .bits .on { background: var(--accent); border-color: var(--accent); }
+
+[data-widget="merkle"] .merkle { display: grid; gap: var(--s1); max-width: 620px; margin: var(--s2) 0; }
+[data-widget="merkle"] .merkle-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+[data-widget="merkle"] .merkle-row span { padding: 6px 0; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); font: 11px var(--mono); color: var(--body); text-align: center; overflow: hidden; }
+[data-widget="merkle"] .merkle-row [data-mark="path"] { border-style: dashed; border-color: var(--accent); color: var(--accent); }
+[data-widget="merkle"] .merkle-row [data-mark="proof"] { border: 2px solid var(--success); padding: 5px 0; color: var(--text); }
+[data-widget="merkle"] .labels span { padding: 0; border: 0; background: none; color: var(--muted); }
+
+[data-widget="two-ledgers"] .readout, [data-widget="reorg"] .readout { white-space: pre-line; }
