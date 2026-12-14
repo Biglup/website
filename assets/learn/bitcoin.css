@@ -1,0 +1,9 @@
+/* Widgets of the Bitcoin part: the byte map of the transaction decoder and the stack of the Script stepper. */
+[data-widget="tx-decoder"] [data-output="bytes"] { margin: var(--s2) 0; padding: var(--s2); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; font-family: var(--mono); font-size: var(--t-sm); line-height: 2; overflow-wrap: anywhere; }
+[data-widget="tx-decoder"] [data-field] { padding: 3px 1px; border-bottom: 1px solid var(--muted); color: var(--text); cursor: pointer; }
+[data-widget="tx-decoder"] [data-dim] { border-bottom-style: dotted; border-bottom-color: var(--rule); color: #6f8076; }
+[data-widget="tx-decoder"] [data-current] { background: var(--accent); border-bottom-color: var(--accent); color: #0b1a10; }
+[data-widget="script-stepper"] [data-output="stack"] { max-width: 24em; margin: var(--s2) 0; padding: 0; list-style: none; font-family: var(--mono); font-size: var(--t-sm); }
+[data-widget="script-stepper"] [data-output="stack"] li { margin-bottom: 4px; padding: 6px var(--s2); border: 1px solid #5d6f63; border-radius: 4px; color: var(--text); text-align: center; overflow-wrap: anywhere; }
+[data-widget="script-stepper"] [data-output="stack"] li:first-child { border-color: var(--accent); color: var(--accent); }
+[data-widget="script-stepper"] [data-output="stack"] li[data-empty] { border-style: dashed; border-color: var(--rule); color: var(--muted); }
