@@ -12,8 +12,8 @@ window.SITE_CONFIG = {
   "registeredOn": {"en": "October 27, 2022", "zh-TW": "2022 年 10 月 27 日"},
   "location": {"en": "Taipei, Taiwan", "zh-TW": "台灣台北"},
   "address": {
-    "en": "Section 4, Ren'ai Rd., Xinyi Dist., Taipei 11049, Taiwan",
-    "zh-TW": "11049 台北市信義區仁愛路四段"
+    "en": "2F., No. 1, Sec. 5, Zhongxiao E. Rd., Xinyi Dist., Taipei City 110, Taiwan",
+    "zh-TW": "110 台北市信義區忠孝東路五段 1 號 2 樓"
   },
   "founder": {
     "name": "Angel Castillo",
