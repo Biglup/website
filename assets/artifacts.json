@@ -2,7 +2,7 @@
   "code": [
     {
       "language": "C",
-      "source": "/home/angel/sources/c/cardano-c/examples/src/send_lovelace_example.c",
+      "source": "https://github.com/Biglup/cardano-c/blob/main/examples/src/send_lovelace_example.c",
       "start": 125,
       "end": 136,
       "repo": "https://github.com/Biglup/cardano-c",
@@ -29,7 +29,7 @@
     },
     {
       "language": "Python",
-      "source": "/home/angel/sources/python/cometa.py/examples/send_lovelace_example.py",
+      "source": "https://github.com/Biglup/cometa.py/blob/main/examples/send_lovelace_example.py",
       "start": 89,
       "end": 101,
       "repo": "https://github.com/Biglup/cometa.py",
@@ -42,7 +42,7 @@
     },
     {
       "language": "TypeScript",
-      "source": "/home/angel/sources/angel/js/cometa.js/examples/src/send-lovelace-example.ts",
+      "source": "https://github.com/Biglup/cometa.js/blob/main/examples/src/send-lovelace-example.ts",
       "start": 71,
       "end": 82,
       "repo": "https://github.com/Biglup/cometa.js",
@@ -84,7 +84,7 @@
   ],
   "screens": [
     {
-      "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/cardano_tx_views/CardanoTxOverviewView.png",
+      "source": "cardano-seedsigner screenshot generator output: seedsigner-screenshots/en/cardano_tx_views/CardanoTxOverviewView.png",
       "source_sha256": "7bdbafc1826515c6b40c657dbbdcb7ce123e96c13377283c8f223f0d1fb3c5a3",
       "file": "assets/signer/overview.webp",
       "width": 240,
@@ -100,7 +100,7 @@
       "sha256": "959a071fcefb2c67041f6fecf0cd776f5c10d2b09aefa4379aca41beeae6ed5c"
     },
     {
-      "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/cardano_tx_views/SigningKeys_ordinary_payment.png",
+      "source": "cardano-seedsigner screenshot generator output: seedsigner-screenshots/en/cardano_tx_views/SigningKeys_ordinary_payment.png",
       "source_sha256": "aea8f3d15666d11fe467119c04d4f98a17b5f544b8828ddecab03d97faa273b3",
       "file": "assets/signer/key.webp",
       "width": 240,
@@ -116,7 +116,7 @@
       "sha256": "e3e7ae9d04a3e2351a0fb522d3d0f7cd155af196518cea38f0aff6146e050032"
     },
     {
-      "source": "/home/angel/sources/angel/py/cardano-seedsigner/seedsigner-screenshots/en/cardano_tx_views/CardanoTxSignView.png",
+      "source": "cardano-seedsigner screenshot generator output: seedsigner-screenshots/en/cardano_tx_views/CardanoTxSignView.png",
       "source_sha256": "dc5b53df27a2b75591b0d25cd94440aae442fcaa7920b4be57866b3100674070",
       "file": "assets/signer/confirm.webp",
       "width": 240,
