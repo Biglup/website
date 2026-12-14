@@ -151,17 +151,12 @@ html[lang="zh-TW"] .item h3, html[lang="zh-TW"] .subhead { letter-spacing: 0; }
 .code pre { margin: 0; padding: var(--s3); overflow-x: auto; font: 13.5px/1.7 var(--mono); color: #d5ddd7; tab-size: 4; }
 .code-foot { display: flex; justify-content: space-between; gap: var(--s2); margin: 0; padding: 12px var(--s3); border-top: 1px solid var(--line); font-size: var(--t-sm); color: var(--faint); }
 .code-foot span:first-child { font-family: var(--mono); font-size: 13px; }
-.code figcaption, .screens figcaption { font-size: var(--t-sm); color: var(--muted); margin-top: 12px; }
+.code figcaption { font-size: var(--t-sm); color: var(--muted); margin-top: 12px; }
 .no-js .code-bar { display: none; }
 .no-js .code-panel[hidden] { display: block; border-top: 1px solid var(--rule); }
 .tk-kw { color: #8fd3a5; } .tk-fn { color: #eef4ef; } .tk-type { color: #9ccbd9; } .tk-str { color: #dcc792; } .tk-num { color: #e0ae94; } .tk-cm { color: #7b8a80; }
-.screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
-.screens figure { margin: 0; }
-.screens img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; background: #000; }
 @media (max-width: 900px) {
   .feature { margin-bottom: var(--s6); }
-  .screens { grid-template-columns: repeat(3, 200px); overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); padding-bottom: var(--s1); }
-  .screens figure { scroll-snap-align: start; }
 }
 
 /* Services */

@@ -81,55 +81,5 @@
       "note": "Contiguous lines, common indentation removed.",
       "sha256": "f35b3091d8f1af63dd3552b836942514f592318e404e053c3d5c6afe05642e37"
     }
-  ],
-  "screens": [
-    {
-      "source": "cardano-seedsigner screenshot generator output: seedsigner-screenshots/en/cardano_tx_views/CardanoTxOverviewView.png",
-      "source_sha256": "7bdbafc1826515c6b40c657dbbdcb7ce123e96c13377283c8f223f0d1fb3c5a3",
-      "file": "assets/signer/overview.webp",
-      "width": 240,
-      "height": 240,
-      "caption": {
-        "en": "Transaction overview",
-        "zh-TW": "交易總覽"
-      },
-      "alt": {
-        "en": "Cardano SeedSigner screen: transaction overview.",
-        "zh-TW": "Cardano SeedSigner 畫面：交易總覽。"
-      },
-      "sha256": "959a071fcefb2c67041f6fecf0cd776f5c10d2b09aefa4379aca41beeae6ed5c"
-    },
-    {
-      "source": "cardano-seedsigner screenshot generator output: seedsigner-screenshots/en/cardano_tx_views/SigningKeys_ordinary_payment.png",
-      "source_sha256": "aea8f3d15666d11fe467119c04d4f98a17b5f544b8828ddecab03d97faa273b3",
-      "file": "assets/signer/key.webp",
-      "width": 240,
-      "height": 240,
-      "caption": {
-        "en": "Signing key and derivation path",
-        "zh-TW": "簽署金鑰與衍生路徑"
-      },
-      "alt": {
-        "en": "Cardano SeedSigner screen: signing key and derivation path.",
-        "zh-TW": "Cardano SeedSigner 畫面：簽署金鑰與衍生路徑。"
-      },
-      "sha256": "e3e7ae9d04a3e2351a0fb522d3d0f7cd155af196518cea38f0aff6146e050032"
-    },
-    {
-      "source": "cardano-seedsigner screenshot generator output: seedsigner-screenshots/en/cardano_tx_views/CardanoTxSignView.png",
-      "source_sha256": "dc5b53df27a2b75591b0d25cd94440aae442fcaa7920b4be57866b3100674070",
-      "file": "assets/signer/confirm.webp",
-      "width": 240,
-      "height": 240,
-      "caption": {
-        "en": "Signing confirmation",
-        "zh-TW": "確認簽署"
-      },
-      "alt": {
-        "en": "Cardano SeedSigner screen: signing confirmation.",
-        "zh-TW": "Cardano SeedSigner 畫面：確認簽署。"
-      },
-      "sha256": "855eeac3c653973ecd283c52def77af14eeba7cc8760d075412024270bcdba99"
-    }
   ]
 }
